@@ -8,7 +8,7 @@ Proyecto académico de la Actividad 6 (Entrega final del proyecto) del curso Pro
 - **Versión:** 2.0
 - **Demo en línea:** https://juaninfante122.github.io/proyecto-software-actividad-6/
 - **Manual técnico:** [docs/MANUAL_TECNICO.md](docs/MANUAL_TECNICO.md)
-- **Documento final (PDF, APA 7):** [docs/](docs/)
+- **Documento final (PDF, APA 7):** [docs/Act6_ProyectoSoftware_InfanteQuirogaJuanManuel.pdf](docs/Act6_ProyectoSoftware_InfanteQuirogaJuanManuel.pdf)
 
 > **Aviso:** este es un prototipo académico. Los horarios, rutas, salones y calificaciones son datos simulados. La hora límite de salida se muestra como referencia para demostrar el cálculo y no debe usarse para tomar decisiones reales de movilidad.
 
@@ -136,7 +136,7 @@ Los diagramas de clases están en [docs/diagramas](docs/diagramas) y el detalle 
 ├── docs/
 │   ├── MANUAL_TECNICO.md      Manual técnico
 │   ├── diagramas/             Diagramas de clases (Mermaid, SVG y PNG)
-│   └── *.pdf                  Documento final de la entrega
+│   └── Act6_ProyectoSoftware_*  Documento final de la entrega (PDF y Word)
 ├── .github/workflows/         Integración y publicación continua
 ├── tsconfig.json              Configuración de compilación
 └── tsconfig.test.json         Configuración de las pruebas
