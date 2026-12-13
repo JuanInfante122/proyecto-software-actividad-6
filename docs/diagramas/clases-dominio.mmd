@@ -1,0 +1,95 @@
+classDiagram
+  direction TB
+  class Usuario {
+    <<abstract>>
+    +correo: string
+    +nombre: string
+    +rol()* Rol
+    +menu()* OpcionMenu[]
+    +puedeVer(vista) boolean
+    +esCorreoInstitucional(correo)$ boolean
+    +desdeDatos(datos)$ Usuario
+  }
+  class Estudiante {
+    +zona: string
+    +cursos: string[]
+    +estaInscritoEn(cursoId) boolean
+  }
+  class Docente {
+    +cursos: string[]
+    +dicta(cursoId) boolean
+  }
+  class FuncionarioBienestar
+  Usuario <|-- Estudiante
+  Usuario <|-- Docente
+  Usuario <|-- FuncionarioBienestar
+
+  class Aviso {
+    <<abstract>>
+    +cursoId: string
+    +fecha: string
+    +mensaje: string
+    +claseSeDicta()* boolean
+    +etiqueta()* string
+    +desdeDatos(datos)$ Aviso
+  }
+  class AvisoCambioSalon {
+    +salonNuevo: string
+  }
+  class AvisoCancelacion
+  Aviso <|-- AvisoCambioSalon
+  Aviso <|-- AvisoCancelacion
+
+  class Hora {
+    -minutos: number
+    +desdeTexto(hhmm)$ Hora
+    +menos(min) Hora
+    +diferenciaCon(otra) number
+    +formato12() string
+  }
+  class Ruta {
+    +MARGEN_MINUTOS: number$
+    +caminataMin: number
+    +ultimoServicio: Hora
+    +horaLimite() Hora
+    +estadoDato(hoy) EstadoDato
+    +validarHorario(hoy)
+    +actualizar(cambios, hoy)
+  }
+  class GrupoSalida {
+    +cupo: number
+    +integrantes: string[]
+    +puedeUnirse(correo) Resultado
+    +unir(correo)
+    +salir(correo)
+    +cancelar(correo)
+    +editar(correo, cambios)
+  }
+  class Calificacion {
+    +puntaje: number
+    +promedio(lista)$ number
+    +puedeCalificar(lista, ...)$ boolean
+  }
+  class Curso {
+    +id: string
+    +inicio: Hora
+    +fin: Hora
+    +salon: string
+  }
+  class Salon {
+    +id: string
+    +bloque: string
+    +piso: number
+    +descripcion() string
+  }
+  class Paradero {
+    +id: string
+    +nombre: string
+    +iluminado: boolean
+  }
+  Ruta ..> Hora
+  Curso ..> Hora
+  GrupoSalida ..> Hora
+  Ruta --> Paradero : paraderoId
+  Calificacion --> Paradero : paraderoId
+

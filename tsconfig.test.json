@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".prueba",
+    "sourceMap": false,
+    "types": ["node"]
+  },
+  "include": ["src/modelo", "src/datos", "src/servicios", "tests"]
+}

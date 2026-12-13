@@ -1,0 +1,73 @@
+classDiagram
+  direction TB
+  class Almacenamiento {
+    <<interface>>
+    +leer(clave) string
+    +escribir(clave, valor)
+    +borrar(clave)
+  }
+  class AlmacenamientoNavegador
+  class AlmacenamientoEnMemoria
+  Almacenamiento <|.. AlmacenamientoNavegador
+  Almacenamiento <|.. AlmacenamientoEnMemoria
+
+  class Repositorio {
+    +rutas: Ruta[]
+    +grupos: GrupoSalida[]
+    +avisos: Aviso[]
+    +guardar()
+    +exportar() string
+    +importar(texto)
+  }
+  Repositorio --> Almacenamiento
+  class ModeloDeDominio {
+    <<paquete modelo>>
+    Usuario, Ruta, Aviso, GrupoSalida, Calificacion
+  }
+  Repositorio "1" o-- "*" ModeloDeDominio : hidrata y valida
+
+  class ServicioMovilidad
+  class ServicioAvisos
+  class ServicioGrupos
+  class ServicioParaderos
+  class ServicioRutas
+  class ServicioSesion
+  ServicioMovilidad --> Repositorio
+  ServicioAvisos --> Repositorio
+  ServicioGrupos --> Repositorio
+  ServicioParaderos --> Repositorio
+  ServicioRutas --> Repositorio
+  ServicioSesion --> Repositorio
+
+  class Vista {
+    <<abstract>>
+    +html()* string
+    #enlazar()
+    +montar(raiz)
+    #ejecutar(accion, exito)
+  }
+  class Contexto
+  class Aplicacion {
+    +iniciar()
+    +refrescar()
+    +notificar(msg, tipo)
+  }
+  class VistaInicio
+  class VistaGrupos
+  class VistaNovedades
+  class VistaAdminRutas
+  class VistaDatos
+  Vista <|-- VistaInicio
+  Vista <|-- VistaGrupos
+  Vista <|-- VistaNovedades
+  Vista <|-- VistaAdminRutas
+  Vista <|-- VistaDatos
+  Vista --> Contexto
+  Contexto --> ServicioMovilidad
+  Contexto --> ServicioAvisos
+  Contexto --> ServicioGrupos
+  Contexto --> ServicioParaderos
+  Contexto --> ServicioRutas
+  Contexto --> ServicioSesion
+  Aplicacion --> Contexto
+  Aplicacion ..> Vista : crea
