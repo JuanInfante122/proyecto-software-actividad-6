@@ -58,7 +58,7 @@ Las capas de modelo, datos y servicios no usan el DOM. Por eso las pruebas corre
 
 ### 4.2 Diagramas de clases
 
-- Modelo de dominio: `docs/diagramas/clases-dominio.png` (fuente Mermaid en `clases-dominio.mmd`).
+- Modelo de dominio completo: `docs/diagramas/clases-dominio.png` (fuente Mermaid en `clases-dominio.mmd`). El mismo modelo dividido en dos vistas legibles: `clases-dominio-usuarios-avisos.png` y `clases-dominio-movilidad.png`.
 - Arquitectura (datos, servicios e interfaz): `docs/diagramas/clases-arquitectura.png` (fuente en `clases-arquitectura.mmd`).
 
 GitHub dibuja los archivos `.mmd` incluidos en bloques `mermaid`; las imágenes PNG y SVG se generaron con la librería Mermaid 11.

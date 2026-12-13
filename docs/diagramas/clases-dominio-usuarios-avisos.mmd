@@ -1,0 +1,42 @@
+classDiagram
+  direction TB
+  class Usuario {
+    <<abstract>>
+    +correo: string
+    +nombre: string
+    +rol()* Rol
+    +menu()* OpcionMenu[]
+    +puedeVer(vista) boolean
+    +esCorreoInstitucional(correo)$ boolean
+    +desdeDatos(datos)$ Usuario
+  }
+  class Estudiante {
+    +zona: string
+    +cursos: string[]
+    +estaInscritoEn(cursoId) boolean
+  }
+  class Docente {
+    +cursos: string[]
+    +dicta(cursoId) boolean
+  }
+  class FuncionarioBienestar
+  Usuario <|-- Estudiante
+  Usuario <|-- Docente
+  Usuario <|-- FuncionarioBienestar
+
+  class Aviso {
+    <<abstract>>
+    +cursoId: string
+    +fecha: string
+    +mensaje: string
+    +claseSeDicta()* boolean
+    +etiqueta()* string
+    +desdeDatos(datos)$ Aviso
+  }
+  class AvisoCambioSalon {
+    +salonNuevo: string
+  }
+  class AvisoCancelacion
+  Aviso <|-- AvisoCambioSalon
+  Aviso <|-- AvisoCancelacion
+
